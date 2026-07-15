@@ -19,10 +19,10 @@
 
 | 类别 | 选择 | 版本 | 说明 |
 |------|------|------|------|
-| 框架 | React | 18.3.x | 稳定成熟，生态完整兼容，避开 React 19 的 children 变更 |
-| 语言 | TypeScript | 5.5.x | 稳定 LTS |
-| 构建 | Vite | 5.4.x | 稳定，不追 8.x |
-| 样式 | Tailwind CSS | 3.4.x | v3 配置成熟，不用 v4 的 CSS-based 配置 |
+| 框架 | React | 18.x | 稳定成熟，生态完整兼容，避开 React 19 的 children 变更 |
+| 语言 | TypeScript | 5.x | 稳定 LTS |
+| 构建 | Vite | 5.x | 稳定，不追 8.x |
+| 样式 | Tailwind CSS | 3.x | v3 配置成熟，不用 v4 的 CSS-based 配置 |
 | 包管理 | pnpm | ≥8 | 快、省空间、严格依赖 |
 | Markdown | react-markdown | 9.x | React 18 下稳定，配 remark-gfm/rehype-highlight/rehype-katex |
 | 代码高亮 | highlight.js（via rehype-highlight） | 11.x | 通过 rehype 插件集成 |
@@ -30,6 +30,8 @@
 | 图标 | lucide-react | 0.400+ | 统一图标风格 |
 | 数学公式 | katex + rehype-katex | 0.16 / 7.x | LaTeX 渲染 |
 | 数据持久化 | localStorage（JSON） | — | 无需后端 |
+
+> **注**：具体补丁版本详见 `package.json`。
 
 ### 2.3 关键决策：为何回归 react-markdown
 

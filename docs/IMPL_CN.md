@@ -29,18 +29,31 @@ export interface ModelProfile {
   apiKey: string;
   maxTokens: number;
   temperature: number;
+  topP: number;          // 采样参数
+  topK: number;          // 采样参数
+  presencePenalty: number; // 采样参数
+  videoFps: number;      // 视频采样帧率
+  modelFamily: 'deepseek' | 'qwen3.5' | 'openai' | 'custom'; // 显式模型族
   supportsVision: boolean;
+  supportsVideo: boolean; // 是否支持 video_url（仅 Qwen 系）
 }
 
 export interface Settings {
   modelProfiles: ModelProfile[];
   activeProfileId: string | null;
-  // 镜像字段（activeProfile 同步），供 api.ts 直接读
+  // 镜像字段（与 ModelProfile 一致），供 api.ts 直接读
   modelName: string;
   baseUrl: string;
   apiKey: string;
   maxTokens: number;
   temperature: number;
+  topP: number;
+  topK: number;
+  presencePenalty: number;
+  videoFps: number;
+  modelFamily: 'deepseek' | 'qwen3.5' | 'openai' | 'custom';
+  supportsVision: boolean;
+  supportsVideo: boolean;
   enableThinkingByDefault: boolean;
   enableSearchByDefault: boolean;
   language: 'zh' | 'en';
@@ -55,6 +68,7 @@ export interface Conversation {
   messageCount: number;
   modelUsed: string;
   pinned: boolean;        // 置顶
+  pinnedAt?: number;      // 置顶时间（排序用）
 }
 
 export interface Message {
@@ -377,10 +391,12 @@ Qwen3.5-0.8B 在思考模式下易陷入"思考循环"无法终止。防护措�
 4. **手动停止始终可用**：StopButton 在思考循环中可随时中断
 
 实现要点（见 ChatContext sendMessage 循环内，**用可重置的 setTimeout，而非 Date.now 差值**）：
+
 ```typescript
 const TIMEOUT_MS = 60_000;
 let watchdog: ReturnType<typeof setTimeout> | null = null;
 let thinkingLen = 0;
+let hasOutputContent = false;  // ✅ 评审 1.5：追踪是否已输出正式内容
 
 const armWatchdog = () => {
   if (watchdog) clearTimeout(watchdog);
@@ -390,19 +406,24 @@ const armWatchdog = () => {
     updateMessageIn(convId, assistantMsg.id, {
       isError: true,
       content: '生成可能陷入思考循环，已自动停止（60s 无新内容）',
+      isStreaming: false,
     });
+    setStreamState(convId, { isStreaming: false, abortController: null });
   }, TIMEOUT_MS);
 };
 
 armWatchdog();  // 起始计时
 for await (const event of parseSSEStream(response)) {
   armWatchdog();  // 每收到 token 重置（避免 reader.read() 阻塞导致的误报）
+  
   if (event.type === 'thinking') {
     thinkingLen += event.content.length;
-    // 思考超 50000 字仍在增长 → 提示（不自动停，用户决定）
-    if (thinkingLen > 50000 && /* 还没输出 content */) {
+    // ✅ 评审 1.5：思考超 50000 字且还没输出 content → 提示用户可手动停止
+    if (thinkingLen > 50000 && !hasOutputContent) {
       setStreamState(convId, { warning: '思考过长，可手动停止' });
     }
+  } else if (event.type === 'token') {
+    hasOutputContent = true;  // 标记已开始输出正式内容
   }
   // ... 处理 token/thinking
 }
@@ -475,6 +496,13 @@ async function sendMessage(content, attachments = []) {
 
     let mainContent = '', thinkingContent = '';
     for await (const event of parseSSEStream(response)) {
+      // ✅ 评审 3.3：处理 SSE 解析错误事件
+      if (event.type === 'error') {
+        // 记录到 DebugDrawer 的 chunks 中，不中断流
+        logChunk(convId, { type: 'parse_error', raw: event.content, timestamp: Date.now() });
+        continue;
+      }
+      
       if (!getStreamState(convId)?.hasReceivedFirstToken) {
         setStreamState(convId, { hasReceivedFirstToken: true });  // 首 token 到达，进度条跳 95%
         pushTtft(Date.now() - startTime);

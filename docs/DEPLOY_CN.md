@@ -8,9 +8,9 @@
 |------|------|------|
 | Node.js | ≥ 18.0.0（推荐 20.x LTS） | 稳定 LTS |
 | pnpm | ≥ 8.0.0 | 包管理器 |
-| React | 18.3.x | **不用 React 19**（与 react-markdown 有 children 兼容问题，见设计文档 2.3） |
-| Vite | 5.4.x | 稳定，不用 8.x |
-| Tailwind | 3.4.x | v3 经典配置，不用 v4 |
+| React | 18.x | **不用 React 19**（与 react-markdown 有 children 兼容问题，见设计文档 2.3） |
+| Vite | 5.x | 稳定，不用 8.x |
+| Tailwind | 3.x | v3 经典配置，不用 v4 |
 | 操作系统 | Windows / macOS / Linux | 项目在 Windows 11 开发 |
 | 浏览器 | Chrome ≥ 90, Edge ≥ 90, Firefox ≥ 90 | ES2020 + ReadableStream |
 | 本地模型 | OpenAI-compatible API 端点 | vLLM / Ollama(OpenAI模式) / LM Studio / LocalAI |
@@ -46,11 +46,11 @@ pnpm create vite@latest . -- --template react-ts
 #    注意：Vite latest 模板默认装 React 19，需手动降级（见第 3 步）
 
 # 3. 降级到 React 18 + 安装核心依赖（锁定稳定版本）
-pnpm add react@^18.3.1 react-dom@^18.3.1
+pnpm add react@^18 react-dom@^18
 pnpm add react-markdown@^9.0.0 remark-gfm@^4.0.0 rehype-highlight@^7.0.0 rehype-katex@^7.0.0 katex@^0.16.0 mermaid@^11.0.0 highlight.js@^11.10.0 lucide-react@^0.400.0
 
 # 4. 安装开发依赖（锁定 Vite 5 + Tailwind 3）
-pnpm add -D vite@^5.4.0 @vitejs/plugin-react@^4.3.0 tailwindcss@^3.4.0 postcss@^8.4.0 autoprefixer@^10.4.0 typescript@^5.5.0 @types/react@^18.3.0 @types/react-dom@^18.3.0
+pnpm add -D vite@^5 @vitejs/plugin-react@^4 tailwindcss@^3 postcss@^8 autoprefixer@^10 typescript@^5 @types/react@^18 @types/react-dom@^18
 
 # 5. 移除 Vite 模板自带的 React 19 / Tailwind 4 残留（如存在）
 pnpm remove @tailwindcss/postcss   # Tailwind 4 专用，v3 不需要
@@ -425,11 +425,11 @@ location /v1/ {
 D:/Projects/local_chat/
 ├── docs/                           # 方案文档
 │   ├── DESIGN_CN.md               # 设计方案（中文）
-│   ├── DESIGN_EN.md               # 设计方案（英文）
 │   ├── IMPL_CN.md                 # 实现方案（中文）
-│   ├── IMPL_EN.md                 # 实现方案（英文）
+│   ├── UX_CN.md                   # 用户交互（中文）
+│   ├── TEST_CN.md                 # 测试用例（中文）
 │   ├── DEPLOY_CN.md               # 部署方案（中文）
-│   └── DEPLOY_EN.md               # 部署方案（英文）
+│   └── REVIEW_REPORT.md           # 审查报告（中文）
 ├── dist/                           # 构建产物（pnpm build 生成）
 ├── node_modules/                   # 依赖（pnpm install 生成）
 ├── public/                         # 静态资源
@@ -447,3 +447,5 @@ D:/Projects/local_chat/
 ├── .gitignore                      # Git 忽略规则
 └── README.md                       # 项目说明
 ```
+
+> **注**：当前仅维护中文版本文档，待有英文需求时再补充。
