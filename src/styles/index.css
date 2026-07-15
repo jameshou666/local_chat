@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Custom theme configuration for Tailwind v4 */
+@theme {
+  --color-sci-bg: #0a0a14;
+  --color-sci-bg2: #12121e;
+  --color-sci-bg3: #1a1a2e;
+  --color-sci-accent: #00d4ff;
+  --color-sci-accent2: #7c3aed;
+  --color-sci-accent-glow: #00d4ff33;
+  --color-sci-text: #e8e8f0;
+  --color-sci-text2: #8888aa;
+  --color-sci-border: #2a2a3e;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --animate-pulse-glow: pulse-glow 2s infinite;
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-left: slide-in-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px #7c3aed40; }
+  50% { box-shadow: 0 0 20px #7c3aed80; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* User message slides in from the right (where the input/send button is) */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Assistant message slides in from the left */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* Base styles */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-sci-bg);
+  color: var(--color-sci-text);
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sci-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sci-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sci-text2);
+}
+
+/* Grid background pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--color-sci-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-sci-border) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+}
+
+/* Neon glow effect */
+.neon-glow {
+  box-shadow: 0 0 5px var(--color-sci-accent), 0 0 20px var(--color-sci-accent-glow);
+}
+
+/* Glass morphism */
+.glass {
+  backdrop-filter: blur(10px);
+  background-color: rgba(18, 18, 30, 0.8);
+  border: 1px solid var(--color-sci-border);
+}
+
+/* Markdown body styles for rendered AI messages */
+.markdown-body {
+  color: var(--color-sci-text);
+  word-wrap: break-word;
+}
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+.markdown-body p {
+  margin: 0.5em 0;
+  line-height: 1.6;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+  margin: 1em 0 0.5em;
+  font-weight: 600;
+  color: var(--color-sci-text);
+}
+.markdown-body h1 { font-size: 1.4em; }
+.markdown-body h2 { font-size: 1.25em; }
+.markdown-body h3 { font-size: 1.1em; }
+.markdown-body ul, .markdown-body ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+.markdown-body ul { list-style: disc; }
+.markdown-body ol { list-style: decimal; }
+.markdown-body li { margin: 0.25em 0; }
+.markdown-body blockquote {
+  margin: 0.5em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--color-sci-accent2);
+  color: var(--color-sci-text2);
+}
+.markdown-body a {
+  color: var(--color-sci-accent);
+  text-decoration: underline;
+}
+.markdown-body a:hover {
+  text-shadow: 0 0 6px var(--color-sci-accent-glow);
+}
+.markdown-body code {
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--color-sci-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.markdown-body pre {
+  background: #0d1117;
+  border: 1px solid var(--color-sci-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.markdown-body pre code {
+  background: transparent;
+  color: var(--color-sci-text);
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.875rem;
+}
+.markdown-body table {
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  width: 100%;
+}
+.markdown-body th, .markdown-body td {
+  border: 1px solid var(--color-sci-border);
+  padding: 6px 12px;
+}
+.markdown-body th {
+  background: var(--color-sci-bg3);
+}
+.markdown-body tr:nth-child(even) {
+  background: rgba(26, 26, 46, 0.5);
+}
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--color-sci-border);
+  margin: 1em 0;
+}
