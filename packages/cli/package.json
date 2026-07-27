@@ -1,0 +1,8 @@
+{
+  "name": "@verve-gant/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 3 预留 — CLI REPL chat + mock start + profile 管理",
+  "bin": "./src/index.ts"
+}

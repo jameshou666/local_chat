@@ -1,0 +1,7 @@
+{
+  "name": "@verve-gant/standalone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 3 预留 — 桌面 App (Electron 或 Tauri)"
+}

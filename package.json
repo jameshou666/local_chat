@@ -1,36 +1,15 @@
 {
-  "name": "local_chat_tmp",
+  "name": "verve-gant",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "concurrently -k \"pnpm --filter @verve-gant/ui dev\" \"node packages/llm-gateway/src/index.mjs\"",
+    "build": "pnpm -r build",
+    "mock": "node packages/llm-gateway/src/index.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.2",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.3",
-    "autoprefixer": "^10.5.2",
-    "postcss": "^8.5.18",
-    "tailwindcss": "^4.3.2",
-    "typescript": "~6.0.2",
-    "vite": "^8.1.1"
-  },
-  "dependencies": {
-    "dompurify": "^3.4.12",
-    "highlight.js": "^11.11.1",
-    "katex": "^0.17.0",
-    "lucide-react": "^1.24.0",
-    "marked": "^18.0.6",
-    "mermaid": "^11.16.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-markdown": "^10.1.0",
-    "rehype-highlight": "^7.0.2",
-    "rehype-katex": "^7.0.1",
-    "remark-gfm": "^4.0.1"
+    "concurrently": "^9.1.2",
+    "typescript": "~5.5.4"
   }
 }
